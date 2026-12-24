@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>namamasko</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .main {
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        #yes {
+            background: white;
+            color: black;
+        }
+
+        #no {
+            background: #333;
+            color: white;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <h1>namamasko po!</h1>
+        <p>may pamasko ba ako sa iyo?</p>
+
+        <button id="yes" onclick="accept()">oo, meron</button>
+        <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">wala</button>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function snow() {
+            var flake = document.createElement("div");
+            flake.className = "snow";
+
+            var size = Math.random() * 5 + 2;
+
+            flake.style.width = size + "px";
+            flake.style.height = size + "px";
+            flake.style.left = Math.random() * window.innerWidth + "px";
+            flake.style.opacity = Math.random();
+            flake.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+            document.body.appendChild(flake);
+
+            setTimeout(function() {
+                flake.remove();
+            }, 8000);
+        }
+
+        setInterval(snow, 180);
+
+        function moveNo() {
+            var no = document.getElementById("no");
+
+            no.style.position = "fixed";
+
+            var x = Math.random() * (window.innerWidth - no.offsetWidth);
+            var y = Math.random() * (window.innerHeight - no.offsetHeight);
+
+            no.style.left = x + "px";
+            no.style.top = y + "px";
+        }
+
+        function accept() {
+            document.getElementById("message").innerHTML =
+                "thank you, meery christmas";
+        }
+    </script>
+
+</body>
+</html>
